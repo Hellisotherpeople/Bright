@@ -1,26 +1,119 @@
-# Bright
-Measure how bright your github repo shines, and learn about interesting work that the people who were (or could have been) inspired by your repo have done
+<p align="center">
+  <h1 align="center">Bright</h1>
+  <p align="center">
+    <strong>Measure how bright your GitHub repo shines.</strong>
+  </p>
+  <p align="center">
+    Not all stars are created equal. A star from a developer with 50,000 stars of their own
+    means more than one from a throwaway bot account with zero.
+    <br/>
+    Bright computes a <em>Brightness Score</em> for any GitHub repo by summing the cumulative
+    stars of every stargazer's own repositories.
+  </p>
+</p>
 
-# What is Bright? 
-It searches through all of the people who starred a particular repo, then looks at how many stars each of their repos have. It sums the total number of stars from each user to compute a "Brightness" score for a repo. It also creates a tree for visualizing what repos that your stargazers have made and which of those repos have a lot of stars. 
+---
 
-The intuition behind this is that a user who has a cumulative 1000 github stars is likely more experienced and knowledgable than a user with 0 github stars. Repositories which have thousands of stars from fake bot accounts (whose accounts would have 0 cumulative stars) would have a brightness score of zero, but a repository which seems unimportant but had a highly experienced developer star it would have a high brightness score. 
+<p align="center">
+  <img src="assets/demo.svg" alt="Bright demo output" width="800"/>
+</p>
 
-# Example
+## The Idea
 
-![](ezgif.com-video-to-gif.gif)
+Repositories with thousands of stars from fake bot accounts (whose accounts would have 0
+cumulative stars) would have a brightness score near **zero**. But a small repo starred by a
+handful of highly experienced developers would have a **massive** brightness score.
 
+| Metric | What it tells you |
+|---|---|
+| **Brightness Score** | Sum of all stars across every stargazer's repos |
+| **Brightness / Stargazer** | Average quality of each star |
+| **Median Brightness** | Typical stargazer quality (resistant to outliers) |
 
-# Install Instructions
+Bright also generates a **tree visualization** showing each stargazer and their top
+repositories, so you can discover interesting work from the people who starred a project.
 
-1. Clone the repo 
-2. type `pip install -r requirements.txt`or `pip3 install -r requirments.txt` as needed. 
-3. run the script as follows: `python3 github_bright.py <github_username> <github_password> <repo_name> <cut_off_number>`
+## Quick Start
 
-Replace each bracketed expression with the corresponding string, the `cut_off_number` is optional.
+### 1. Install
 
-Sample:
-`python3 github_bright.py ghub_user ghub_pass Hellisotherpeople/Python-Cooperative-Synapse-NeuroEvolution 0`
+```bash
+pip install -r requirements.txt
+```
 
+### 2. Get a GitHub Token
 
-There is a tunable option for only visualizing other peoples repos who has more than `cut_off_number` number of stars. This defaults to 1
+Create a [Personal Access Token](https://github.com/settings/tokens) (no special scopes
+needed -- public repo access is enough).
+
+```bash
+export GITHUB_TOKEN=ghp_your_token_here
+```
+
+### 3. Run
+
+```bash
+python bright.py pallets/flask
+```
+
+That's it. Bright will analyze every stargazer and display a full report.
+
+## Usage
+
+```
+bright [-h] [--token TOKEN] [--cutoff CUTOFF] [--limit LIMIT]
+       [--no-tree] [--json] repo
+```
+
+| Flag | Short | Description |
+|---|---|---|
+| `repo` | | Repository in `owner/repo` format |
+| `--token` | `-t` | GitHub token (default: `GITHUB_TOKEN` env var) |
+| `--cutoff` | `-c` | Only show repos with at least N stars (default: 0) |
+| `--limit` | `-l` | Cap number of stargazers to analyze |
+| `--no-tree` | | Skip the tree visualization |
+| `--json` | | Output results as JSON |
+
+### Examples
+
+Analyze a repo, only showing stargazer repos with 100+ stars:
+
+```bash
+python bright.py torvalds/linux --cutoff 100
+```
+
+Quick analysis of a large repo (limit to first 50 stargazers):
+
+```bash
+python bright.py facebook/react --limit 50
+```
+
+Get machine-readable JSON output:
+
+```bash
+python bright.py pallets/flask --json > report.json
+```
+
+<p align="center">
+  <img src="assets/json_output.svg" alt="JSON output" width="700"/>
+</p>
+
+## How It Works
+
+1. Fetch all stargazers for the target repository
+2. For each stargazer, retrieve their public repositories
+3. Sum the star counts across all of their repos
+4. Rank stargazers by their cumulative stars
+5. Compute aggregate metrics (total, mean, median brightness)
+6. Display a rich summary table, ranked leaderboard, and tree visualization
+
+## Running Tests
+
+```bash
+pip install pytest
+python -m pytest tests/ -v
+```
+
+## License
+
+MIT
