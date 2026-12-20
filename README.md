@@ -35,25 +35,22 @@ repositories, so you can discover interesting work from the people who starred a
 
 ## Quick Start
 
-### 1. Install
+### Run Directly with `uvx` (no clone required)
 
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Get a GitHub Token
-
-Create a [Personal Access Token](https://github.com/settings/tokens) (no special scopes
-needed -- public repo access is enough).
+Create a [Personal Access Token](https://github.com/settings/tokens) (no special scopes needed -- public repo access is enough), then run in one command:
 
 ```bash
 export GITHUB_TOKEN=ghp_your_token_here
+uvx --from git+https://github.com/Hellisotherpeople/Bright bright pallets/flask
 ```
 
-### 3. Run
+### Local Development
 
 ```bash
-python bright.py pallets/flask
+git clone https://github.com/Hellisotherpeople/Bright.git
+cd Bright
+export GITHUB_TOKEN=ghp_your_token_here
+uv run bright pallets/flask
 ```
 
 That's it. Bright will analyze every stargazer and display a full report.
@@ -110,10 +107,9 @@ python bright.py pallets/flask --json > report.json
 ## Running Tests
 
 ```bash
-pip install pytest
-python -m pytest tests/ -v
+uv run pytest -v
 ```
 
 ## License
 
-MIT
+See [LICENSE](LICENSE).

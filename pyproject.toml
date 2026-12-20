@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bright"
+version = "0.1.0"
+description = "Measure how bright your GitHub repo shines by summing stargazers' cumulative stars."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "LicenseRef-MITNC-1.0"}
+authors = [
+    {name = "Allen Roush"},
+]
+dependencies = [
+    "PyGithub>=2.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+bright = "bright:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools]
+py-modules = ["bright"]
